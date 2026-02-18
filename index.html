@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bruno Richards | Gestor de Tráfego Online</title>
+  <meta name="description" content="TE AJUDO A CONQUISTAR MAIS CLIENTES COM ANÚNCIOS ON-LINE. Estratégia, tráfego pago e conteúdo com foco em resultado." />
+
+  <style>
+    :root{
+      --bg: #0b0c10;
+      --bg2:#12141c;
+      --card:#1a1d27;
+      --card2:#141722;
+      --text:#f3f4f6;
+      --muted:#b7bcc8;
+      --line: rgba(255,255,255,.10);
+      --accent:#ff7a00;
+      --accent2:#ff9a2e;
+      --shadow: 0 18px 55px rgba(0,0,0,.55);
+      --radius: 18px;
+      --radius2: 14px;
+      --max: 1120px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--font);
+      color: var(--text);
+      background:
+        radial-gradient(900px 650px at 10% 0%, rgba(255,122,0,.20), transparent 55%),
+        radial-gradient(700px 520px at 95% 10%, rgba(255,154,46,.14), transparent 55%),
+        linear-gradient(180deg, #0b0c10 0%, #0b0c10 35%, #090a0e 100%);
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    .container{ width: min(100% - 32px, var(--max)); margin-inline:auto; }
+
+    /* Top bar */
+    .topbar{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(10,11,15,.92), rgba(10,11,15,.55));
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar__inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 0;
+      gap: 14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      min-width: 220px;
+    }
+    .brand__mark{
+      width:44px; height:44px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255,122,0,.95), rgba(255,154,46,.70));
+      box-shadow: 0 12px 28px rgba(255,122,0,.20);
+      display:grid; place-items:center;
+      font-weight: 900;
+      letter-spacing:.5px;
+    }
+    .brand__text{ line-height:1.1; }
+    .brand__name{
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .brand__role{
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing:.08em;
+      text-transform: lowercase;
+    }
+
+    .nav{
+      display:flex; gap:12px; align-items:center;
+    }
+    .nav a{
+      font-size: 13px;
+      color: var(--muted);
+      padding: 10px 10px;
+      border-radius: 10px;
+    }
+    .nav a:hover{ color: var(--text); background: rgba(255,255,255,.05); }
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,122,0,.35);
+      background: linear-gradient(135deg, rgba(255,122,0,.95), rgba(255,154,46,.82));
+      color: #0b0c10;
+      font-weight: 900;
+      letter-spacing:.02em;
+      box-shadow: 0 16px 40px rgba(255,122,0,.16);
+      transition: transform .15s ease, filter .15s ease, box-shadow .15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover{ transform: translateY(-1px); filter: brightness(1.03); box-shadow: 0 18px 45px rgba(255,122,0,.20); }
+    .btn:active{ transform: translateY(0px); }
+
+    .btn--ghost{
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: none;
+    }
+    .btn--ghost:hover{ background: rgba(255,255,255,.06); }
+
+    /* Hero */
+    .hero{
+      padding: 42px 0 26px;
+    }
+    .hero__grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+    .panel{
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(26,29,39,.72), rgba(20,23,34,.72));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .panel::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(700px 280px at 20% 0%, rgba(255,122,0,.26), transparent 60%);
+      pointer-events:none;
+    }
+    .panel__inner{ position:relative; padding: 28px; }
+
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      font-weight:800;
+      color: var(--muted);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+    .kicker .dot{
+      width:10px; height:10px; border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(255,122,0,.12);
+    }
+
+    h1{
+      margin: 14px 0 10px;
+      font-size: clamp(34px, 4vw, 56px);
+      line-height: .98;
+      letter-spacing: -.02em;
+      font-weight: 950;
+      text-transform: uppercase;
+    }
+    h1 .accent{ color: var(--accent); }
+
+    .hero__subtitle{
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.55;
+      max-width: 58ch;
+    }
+
+    .ctaRow{
+      margin-top: 18px;
+      display:flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items:center;
+    }
+    .miniNote{
+      margin-top: 12px;
+      color: rgba(255,255,255,.72);
+      font-size: 12px;
+    }
+    .miniNote strong{ color: rgba(255,255,255,.92); }
+
+    .photoCard{
+      display:flex;
+      flex-direction: column;
+      gap: 12px;
+      height: 100%;
+    }
+    .photo{
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(400px 250px at 30% 15%, rgba(255,122,0,.18), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      overflow:hidden;
+      position:relative;
+      min-height: 320px;
+    }
+    .photo img{
+      width:100%; height:100%;
+      object-fit: cover;
+      display:block;
+      opacity: .95;
+      filter: contrast(1.05) saturate(1.04);
+    }
+    .badge{
+      position:absolute; left:16px; bottom:16px;
+      background: rgba(10,11,15,.78);
+      border: 1px solid rgba(255,255,255,.14);
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: rgba(255,255,255,.85);
+      backdrop-filter: blur(8px);
+    }
+    .badge b{ color: #fff; }
+
+    .who{
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(20,23,34,.82), rgba(14,16,25,.82));
+      padding: 18px;
+    }
+    .who h2{
+      margin:0 0 8px;
+      text-transform: uppercase;
+      letter-spacing:.12em;
+      font-size: 13px;
+      color: rgba(255,255,255,.86);
+    }
+    .who p{
+      margin:0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height:1.6;
+    }
+
+    /* Section titles */
+    .section{
+      padding: 26px 0;
+    }
+    .sectionTitle{
+      text-align:center;
+      margin: 0 auto 16px;
+      max-width: 70ch;
+    }
+    .sectionTitle h2{
+      margin:0;
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      color: rgba(255,255,255,.90);
+    }
+    .sectionTitle p{
+      margin:10px auto 0;
+      color: var(--muted);
+      line-height:1.6;
+      font-size: 14px;
+    }
+
+    /* Services list */
+    .services{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 14px;
+    }
+    .service{
+      border-radius: var(--radius2);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(26,29,39,.72), rgba(20,23,34,.72));
+      padding: 16px;
+      display:flex;
+      gap: 14px;
+      align-items:flex-start;
+    }
+    .icon{
+      flex: 0 0 46px;
+      width:46px; height:46px;
+      border-radius: 12px;
+      background: rgba(255,122,0,.12);
+      border: 1px solid rgba(255,122,0,.24);
+      display:grid; place-items:center;
+    }
+    .service h3{
+      margin: 0 0 6px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .service h3 .accent{ color: var(--accent); }
+    .service p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .centerCta{
+      margin-top: 16px;
+      display:flex;
+      justify-content:center;
+    }
+
+    /* Certificates grid */
+    .certs{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .cert{
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(26,29,39,.62), rgba(20,23,34,.62));
+      padding: 12px 12px;
+      display:flex;
+      gap: 10px;
+      align-items:center;
+    }
+    .ribbon{
+      width: 28px; height: 28px;
+      display:grid; place-items:center;
+      border-radius: 10px;
+      background: rgba(255,122,0,.12);
+      border: 1px solid rgba(255,122,0,.22);
+      flex:0 0 28px;
+    }
+    .cert b{
+      display:block;
+      font-size: 13px;
+      letter-spacing:.02em;
+    }
+    .cert span{
+      display:block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    /* Orange band */
+    .band{
+      margin: 22px 0 0;
+      border-radius: var(--radius);
+      overflow:hidden;
+      border: 1px solid rgba(255,122,0,.28);
+      box-shadow: 0 24px 60px rgba(255,122,0,.14);
+    }
+    .band__inner{
+      background: linear-gradient(135deg, rgba(255,122,0,.98), rgba(255,154,46,.92));
+      color: #0b0c10;
+      padding: 22px;
+      text-align:center;
+    }
+    .band__inner h3{
+      margin:0;
+      font-size: 26px;
+      line-height:1.05;
+      text-transform: uppercase;
+      font-weight: 950;
+      letter-spacing:-.01em;
+    }
+    .band__inner p{
+      margin: 10px auto 14px;
+      max-width: 72ch;
+      font-size: 14px;
+      opacity: .9;
+      line-height: 1.55;
+    }
+
+    /* Results */
+    .results{
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(26,29,39,.72), rgba(20,23,34,.72));
+      padding: 18px;
+    }
+    .results h3{
+      margin: 0 0 10px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: 14px;
+    }
+    .results p{
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    /* Footer */
+    footer{
+      padding: 26px 0 40px;
+      color: rgba(255,255,255,.55);
+      font-size: 12px;
+      text-align:center;
+    }
+
+    /* Responsive */
+    @media (max-width: 920px){
+      .hero__grid{ grid-template-columns: 1fr; }
+      .nav{ display:none; }
+    }
+    @media (max-width: 720px){
+      .services{ grid-template-columns: 1fr; }
+      .certs{ grid-template-columns: 1fr; }
+      .panel__inner{ padding: 20px; }
+      .photo{ min-height: 260px; }
+    }
+  </style>
+</head>
+
+<body>
+  
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a class="brand" href="#topo" aria-label="Voltar ao topo">
+        <div class="brand__mark">BR</div>
+        <div class="brand__text">
+          <div class="brand__name">BRUNO RICHARDS</div>
+          <div class="brand__role">Gestor de Tráfego online</div>
+        </div>
+      </a>
+
+      <nav class="nav" aria-label="Navegação">
+        <a href="#quem">Quem sou</a>
+        <a href="#ajuda">Como posso ajudar</a>
+        <a href="#certificados">Certificados</a>
+        <a href="#resultados">Resultados</a>
+      </nav>
+
+      <a class="btn" href="https://wa.me/5581999455539" target="_blank" rel="noopener">
+        <!-- ícone -->
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M20.52 3.48A11.9 11.9 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.29-1.65a11.86 11.86 0 0 0 5.78 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43Z" fill="#0b0c10" opacity=".2"/>
+          <path d="M12.08 21.86h-.01a9.9 9.9 0 0 1-5.03-1.37l-.36-.21-3.73.98.99-3.64-.23-.37a9.9 9.9 0 0 1-1.52-5.29c0-5.46 4.44-9.9 9.91-9.9a9.86 9.86 0 0 1 7 2.9 9.86 9.86 0 0 1 2.9 7c0 5.46-4.45 9.9-9.92 9.9Zm5.75-7.41c-.31-.16-1.86-.92-2.15-1.03-.29-.1-.5-.16-.72.16-.21.31-.82 1.03-1 1.24-.18.21-.36.24-.67.08-.31-.16-1.3-.48-2.47-1.52-.91-.81-1.52-1.82-1.7-2.13-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.54-.08-.16-.72-1.74-.98-2.39-.26-.63-.52-.55-.72-.56h-.62c-.21 0-.54.08-.82.39-.29.31-1.08 1.05-1.08 2.56 0 1.5 1.11 2.96 1.26 3.16.16.21 2.19 3.34 5.31 4.68.74.32 1.32.51 1.77.65.74.24 1.41.21 1.94.13.59-.09 1.86-.76 2.13-1.5.26-.74.26-1.37.18-1.5-.08-.13-.29-.21-.59-.37Z" fill="#0b0c10"/>
+        </svg>
+        Fale comigo no WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="panel">
+          <div class="panel__inner">
+            <div class="kicker"><span class="dot"></span> Consultoria prática e gratuita</div>
+
+            <h1>
+              TE AJUDO A <span class="accent">CONQUISTAR MAIS CLIENTES</span> COM<br/>
+                ANÚNCIOS ONLINE.
+            </h1>
+
+           <!--<p class="hero__subtitle">
+              Faço isso com estratégia, tráfego pago e conteúdo — do jeito certo: com análise,
+              execução e foco em resultado (sem achismo).
+            </p>-->
+
+            <div class="ctaRow">
+              <a class="btn" href="https://wa.me/5581999455539?text=Oi%20Bruno!%20Quero%20uma%20consultoria." target="_blank" rel="noopener">
+                Falar comigo no WhatsApp
+              </a>
+              <a class="btn btn--ghost" href="#ajuda">Ver como posso ajudar</a>
+            </div>
+
+            <p class="miniNote">
+              <br/><strong>Atendimento:</strong> negócios locais, serviços, e-commerce e infoprodutos.<br/><br/>
+              <strong>Objetivo:</strong> vender mais com consistência.
+            </p>
+          </div>
+        </div>
+
+        <div class="photoCard">
+          <div class="photo" aria-label="Foto do Bruno">
+            <!-- Troque o src pela sua foto -->
+            <img src="./img/bruno-gestor-de-trafego-pago.png" alt="Bruno Richards em estúdio" />
+            <div class="badge"><b>Bruno Richards</b> • Gestor de Tráfego</div>
+          </div>
+
+          <div class="who" id="quem">
+            <h2>QUEM SOU EU</h2>
+            <p>
+              Publicitário apaixonado por resultados, com mais de 13 anos de experiência no mercado de comunicação. Nos últimos 7 anos, venho me especializando profundamente no universo digital, focando em duas áreas que transformam negócios: tráfego pago e marketing de conteúdo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO POSSO AJUDAR -->
+    <section class="section" id="ajuda">
+      <div class="container">
+        <div class="sectionTitle">
+          <h2>COMO POSSO TE AJUDAR</h2>
+          <p>Serviços para estruturar, acelerar e impulsionar seu negócio no digital.</p>
+        </div>
+
+        <div class="services">
+          <article class="service">
+            <div class="icon" aria-hidden="true">
+              <!-- gráfico -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M4 19V5" stroke="white" opacity=".8" stroke-width="2" stroke-linecap="round"/>
+                <path d="M4 19H20" stroke="white" opacity=".8" stroke-width="2" stroke-linecap="round"/>
+                <path d="M7 15l3-3 3 2 4-6" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3><span class="accent">Tráfego Pago</span></h3>
+              <p>Configuração e gestão completa de campanhas em Google Ads, Meta Ads, LinkedIn e TikTok com foco em ROI e conversão.</p>
+            </div>
+          </article>
+
+          <article class="service">
+            <div class="icon" aria-hidden="true">
+              <!-- alvo -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8" stroke="white" opacity=".8" stroke-width="2"/>
+                <circle cx="12" cy="12" r="4" stroke="white" stroke-width="2"/>
+                <path d="M12 2v3M22 12h-3M12 22v-3M2 12h3" stroke="white" opacity=".8" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3><span class="accent">Consultoria</span></h3>
+              <p>Análise estratégica do seu negócio com plano de ação personalizado para crescimento digital.</p>
+            </div>
+          </article>
+
+          <article class="service">
+            <div class="icon" aria-hidden="true">
+              <!-- câmera -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M4 7h4l2-2h4l2 2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z" stroke="white" opacity=".85" stroke-width="2" stroke-linejoin="round"/>
+                <circle cx="12" cy="13" r="3" stroke="white" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <h3><span class="accent">Audiovisual</span></h3>
+              <p>Produção de vídeos estratégicos para redes sociais, anúncios e conteúdo institucional.</p>
+            </div>
+          </article>
+
+          <article class="service">
+            <div class="icon" aria-hidden="true">
+              <!-- tabuleiro -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M4 4h16v16H4V4Z" stroke="white" opacity=".85" stroke-width="2"/>
+                <path d="M4 10h16M10 4v16" stroke="white" opacity=".55" stroke-width="2"/>
+                <path d="M14 14h6v6h-6v-6Z" fill="white" opacity=".15"/>
+              </svg>
+            </div>
+            <div>
+              <h3><span class="accent">Criação de Conteúdo</span></h3>
+              <p>Calendário, roteiros e estrutura de posts para atrair, engajar e converter com consistência.</p>
+            </div>
+          </article>
+
+          <article class="service">
+            <div class="icon" aria-hidden="true">
+              <!-- loja -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M4 7h16l-1.5 13H5.5L4 7Z" stroke="white" opacity=".85" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M8 7V5a4 4 0 0 1 8 0v2" stroke="white" opacity=".65" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3><span class="accent">Criação de Site</span></h3>
+              <p>Criação de páginas de alta conversão otimizadas para captura de leads e vendas online.</p>
+            </div>
+          </article>
+
+          <article class="service">
+            <div class="icon" aria-hidden="true">
+              <!-- chat -->
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M4 5h16v11H7l-3 3V5Z" stroke="white" opacity=".85" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M7 9h10M7 12h7" stroke="white" opacity=".65" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3><span class="accent">Roteiros</span></h3>
+              <p>Desenvolvimento de roteiros persuasivos para vídeos, podcasts e campanhas de marketing.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="centerCta">
+          <a class="btn" href="https://wa.me/5581999455539?text=Oi%20Bruno!%20Quero%20uma%20consulta." target="_blank" rel="noopener">
+            Quero uma consulta
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICADOS -->
+    <section class="section" id="certificados">
+      <div class="container">
+        <div class="sectionTitle">
+          <h2>CERTIFICADOS</h2>
+          <p>Qualificação técnica e prática para execução com sabedoria.</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel__inner">
+            <div class="certs">
+              <div class="cert">
+                <div class="ribbon" aria-hidden="true">🏅</div>
+                <div><b>Tráfego Pago</b><span>Meta Ads / Google Ads</span></div>
+              </div>
+              <div class="cert">
+                <div class="ribbon" aria-hidden="true">🏅</div>
+                <div><b>Google Analytics</b><span>Métricas e performance</span></div>
+              </div>
+              <div class="cert">
+                <div class="ribbon" aria-hidden="true">🏅</div>
+                <div><b>Copywriting</b><span>Oferta, anúncio e conversão</span></div>
+              </div>
+              <div class="cert">
+                <div class="ribbon" aria-hidden="true">🏅</div>
+                <div><b>Branding</b><span>Posicionamento e identidade</span></div>
+              </div>
+              <div class="cert">
+                <div class="ribbon" aria-hidden="true">🏅</div>
+                <div><b>Conteúdo Digital</b><span>Estratégia e produção</span></div>
+              </div>
+              <div class="cert">
+                <div class="ribbon" aria-hidden="true">🏅</div>
+                <div><b>Design / Direção de Arte</b><span>Criativos e estética</span></div>
+              </div>
+              <div class="cert">
+                <div class="ribbon" aria-hidden="true">🏅</div>
+                <div><b>Growth Marketing</b><span>Testes e escala</span></div>
+              </div>
+              <div class="cert">
+                <div class="ribbon" aria-hidden="true">🏅</div>
+                <div><b>Planejamento Digital</b><span>Estratégia de canais</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="band">
+          <div class="band__inner">
+            <h3>POSSUI UM NEGóCIO LOCAL OU PRESTA SERVIÇO?</h3>
+            <p>
+              Te ajudo trazendo mais clientes, alunos ou pacientes com tráfego pago.
+            </p>
+            <a class="btn btn--ghost" href="https://wa.me/5581999455539?text=Oi%20Bruno!%20Quero%20entender%20como%20funciona." target="_blank" rel="noopener">
+              Falar no WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section class="section" id="resultados">
+      <div class="container">
+        <div class="sectionTitle">
+          <h2>RESULTADOS REAIS</h2>
+          <p>Sem falsas promessas! Com método, consistência e otimização.</p>
+        </div>
+
+        <div class="results">
+          <h3>O que você pode esperar</h3>
+          <p>
+            Vou construir uma estrutura que faça sentido para o seu momento: diagnóstico, estratégia,
+            execução e ajustes. O objetivo é gerar demanda qualificada e converter com clareza, usando
+            criativos fortes e dados para decidir o próximo passo.
+          </p>
+
+          <div class="centerCta" style="margin-top:16px;">
+            <a class="btn" href="https://wa.me/5581999455539?text=Oi%20Bruno!%20Quero%20entrar%20em%20contato." target="_blank" rel="noopener">
+              Entrar em contato pelo WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Bruno Richards • Todos os direitos reservados.
+    </footer>
+  </main>
+</body>
+</html>
